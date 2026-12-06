@@ -19,7 +19,7 @@ function animate() {
     context.clearRect(0, 0, canvas.width, canvas.height);
     player.move();
     //----loop screen-----------------------------
-    if (player.x > canvas.width - player.width/2)
+    if (player.x > canvas.width - player.width/2)//
         {
         player.vx = -player.vx;
          player.color = "#"+Math.floor(Math.random()*16777215).toString(16);
