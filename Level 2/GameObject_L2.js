@@ -1,10 +1,10 @@
 function GameObject()
 {
-    // Location of the player
+    // Location of Player
     this.x = 20;
     this.y = 300;
 
-    // Player dimensions
+    // Player Dimensions
     this.width = 30;
     this.height = 100;
 
@@ -14,6 +14,7 @@ function GameObject()
     this.vx = 0;
     this.vy = 0;
 
+    //Draws Player
     this.drawRect = function()
     {
         context.save();
@@ -32,34 +33,96 @@ function GameObject()
 }
 
 function Ball()
-{ //location of the player
+{ //Location of Ball
     this.x = canvas.width / 2;
     this.y = canvas.height / 2;
 
-    //player dimensions
+    //Ball Dimensions
     this.width = 100;
     this.height = 100;
 
-    //player speed/velocity on each axis
-    this.vx = 0;
-    this.vy = 0;
+    //Ball Velocity on Axis
+    this.vx = -4;
+    this.vy = 3;
 
-    //player color
+    //Ball Color
     this.color = "#570be5";
 
-    //draws player on screen
+    this.top = function()
+    {
+        return this.y - this.height/2;
+    }
+
+    // Bottom Boundary
+    this.bottom = function()
+    {
+        return this.y + this.height/2;
+    }
+
+    // Left Boundary
+    this.left = function()
+    {
+        return this.x - this.width/2;
+    }
+
+    // Right Boundary
+    this.right = function()
+    {
+        return this.x + this.width/2;
+    }
+
+    // Check canvas boundaries
+    this.boundingBox = function()
+    {
+    // Check if ball completely leaves left side
+        if(this.x + this.width/2 < 0)
+        {
+            this.x = canvas.width/2;
+            this.y = canvas.height/2;
+
+            this.vx = 4;
+            this.vy = 3;
+        }
+
+        // Right wall
+        if(this.x + this.width/2 > canvas.width)
+        {
+        this.x = canvas.width - this.width/2;
+        this.vx = -Math.abs(this.vx);
+        }
+
+        // Top wall
+        if(this.y - this.height/2 < 0)
+        {
+            this.y = this.height/2;
+            this.vy = Math.abs(this.vy);
+        }
+
+        // Bottom wall
+        if(this.y + this.height/2 > canvas.height)
+        {
+            this.y = canvas.height - this.height/2;
+            this.vy = -Math.abs(this.vy);
+        }
+    }
+    
+
+    //Draws Ball
     this.drawCircle = function()
     {
         context.save();
-            context.beginPath();
-            context.arc(this.x, this.y, this.width / 2, 0, 360 * Math.PI / 180, true);
-            context.closePath();
-            context.fillStyle = this.color;
-            context.fill();
+
+        context.beginPath();
+        context.arc(this.x, this.y, this.width/2, 0, 2 * Math.PI, true);
+        context.closePath();
+
+        context.fillStyle = this.color;
+        context.fill();
+
         context.restore();
     }
 
-    //changes the player position
+    //Changes the Ball Position
     this.move = function()
     {
         this.x += this.vx;

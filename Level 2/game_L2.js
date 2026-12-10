@@ -10,12 +10,13 @@ context = canvas.getContext("2d");
 // Create the rectangle and ball
 player1 = new GameObject();
 ball = new Ball();
+ball.reset = false;
 
 // Rectangle speed
 player1.vy = 0;
 
 // Ball speed
-ball.vx = 4;
+ball.vx = -4;
 ball.vy = 3;
 
 function animate()
@@ -23,7 +24,7 @@ function animate()
     // Clear Canvas
     context.clearRect(0, 0, canvas.width, canvas.height);
 
-    //<--------------- Controls ---------------->
+    //--------------- Player Controls ----------------
 
     if(w == true)
     {
@@ -38,16 +39,15 @@ function animate()
         player1.vy = 0;
     }
 
-    // Move the Player
+    // Move Player
     player1.move();
 
-    // Top Boundary
+    // Keep Player Inside Canvas
     if(player1.y < 0)
     {
         player1.y = 0;
     }
 
-    // Bottom Boundary
     if(player1.y + player1.height > canvas.height)
     {
         player1.y = canvas.height - player1.height;
@@ -55,45 +55,26 @@ function animate()
 
     //--------------- Ball ----------------
 
+    // Moves Ball
     ball.move();
 
-    // Left and Right Walls
-    if(ball.x - ball.width/2 < 0)
-    {
-        ball.vx = Math.abs(ball.vx);
-    }
+    //Checks ball boundaries and resets the ball if it goes off screen  
+    ball.boundingBox();
 
-    if(ball.x + ball.width/2 > canvas.width)
+    if(ball.left() < player1.x + player1.width && ball.right() > player1.x && ball.bottom() > player1.y && ball.top() < player1.y + player1.height && ball.vx < 0)
     {
-        ball.vx = -Math.abs(ball.vx);
-    }
-
-    // Top and Bottom Walls
-    if(ball.y - ball.height/2 < 0)
-    {
-        ball.vy = Math.abs(ball.vy);
-    }
-
-    if(ball.y + ball.height/2 > canvas.height)
-    {
-        ball.vy = -Math.abs(ball.vy);
-    }
-
-    //--------------- Ball and Rectangle Collision ----------------
-
-    if(ball.x - ball.width/2 < player1.x + player1.width &&
-       ball.x + ball.width/2 > player1.x &&
-       ball.y + ball.height/2 > player1.y &&
-       ball.y - ball.height/2 < player1.y + player1.height &&
-       ball.vx < 0)
-    {
+        ball.x = player1.x + player1.width + ball.width/2;
         ball.vx = Math.abs(ball.vx);
     }
 
     //--------------- Draw Objects ----------------
 
+    // Draws Player
     player1.drawRect();
+
+    // Draws Ball
     ball.drawCircle();
 }
 
+// Start the animation
 var mainTimer = setInterval(animate, interval);
