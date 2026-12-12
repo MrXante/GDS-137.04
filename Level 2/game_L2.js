@@ -61,11 +61,39 @@ function animate()
     //Checks ball boundaries and resets the ball if it goes off screen  
     ball.boundingBox();
 
-    if(ball.left() < player1.x + player1.width && ball.right() > player1.x && ball.bottom() > player1.y && ball.top() < player1.y + player1.height && ball.vx < 0)
+   
+// Check if ball hits the paddle
+if(ball.left() < player1.x + player1.width && ball.right() > player1.x && ball.bottom() > player1.y && ball.top() < player1.y + player1.height && ball.vx < 0)
+{
+    
+    var third = player1.height / 3; // Divide paddle into three sections
+    var hitPosition = ball.y - player1.y; // Find where the center of the ball hits
+    var speed = Math.sqrt(ball.vx * ball.vx + ball.vy * ball.vy); // Calculate current ball speed
+    var diagonalSpeed = speed / Math.sqrt(2); // Calculate 45 degree speed
+
+    // Move ball outside the paddle
+    ball.x = player1.x + player1.width + ball.width/2;
+
+    // TOP THIRD
+    if(hitPosition < third)
     {
-        ball.x = player1.x + player1.width + ball.width/2;
+        ball.vx = diagonalSpeed;
+        ball.vy = -diagonalSpeed;
+    }
+
+    // MIDDLE THIRD
+    else if(hitPosition < third * 2)
+    {
         ball.vx = Math.abs(ball.vx);
     }
+
+    // LOWER THIRD
+    else
+    {
+        ball.vx = diagonalSpeed;
+        ball.vy = diagonalSpeed;
+    }
+}
 
     //--------------- Draw Objects ----------------
 

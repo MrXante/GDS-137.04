@@ -6,7 +6,7 @@ function GameObject()
 
     // Player Dimensions
     this.width = 30;
-    this.height = 100;
+    this.height = 150;
 
     // Player color
     this.color = "#0e9999";
@@ -38,12 +38,12 @@ function Ball()
     this.y = canvas.height / 2;
 
     //Ball Dimensions
-    this.width = 100;
-    this.height = 100;
+    this.width = 30;
+    this.height = 30;
 
     //Ball Velocity on Axis
     this.vx = -4;
-    this.vy = 3;
+    this.vy = 0;
 
     //Ball Color
     this.color = "#570be5";
@@ -80,8 +80,8 @@ function Ball()
             this.x = canvas.width/2;
             this.y = canvas.height/2;
 
-            this.vx = 4;
-            this.vy = 3;
+            this.vx = -4;
+            this.vy = 0;
         }
 
         // Right wall
@@ -120,6 +120,8 @@ function Ball()
         context.fill();
 
         context.restore();
+
+        
     }
 
     //Changes the Ball Position
