@@ -2,6 +2,7 @@ var canvas;
 var context;
 var interval = 1000/60;
 var player1;
+var player2;
 var ball;
 
 canvas = document.getElementById("myCanvas");
@@ -9,11 +10,13 @@ context = canvas.getContext("2d");
 
 // Create the rectangle and ball
 player1 = new GameObject();
+player2 = new GameObject2();
 ball = new Ball();
 ball.reset = false;
 
 // Rectangle speed
 player1.vy = 0;
+player2.vy = 0;
 
 // Ball speed
 ball.vx = -4;
@@ -24,7 +27,7 @@ function animate()
     // Clear Canvas
     context.clearRect(0, 0, canvas.width, canvas.height);
 
-    //--------------- Player Controls ----------------
+    //--------------- Player1 Controls ----------------
 
     if(w == true)
     {
@@ -52,6 +55,35 @@ function animate()
     {
         player1.y = canvas.height - player1.height;
     }
+    
+    //--------------- Player2 Controls ----------------
+
+    if(up == true)
+    {
+        player2.vy = -5;
+    }
+    else if(down == true)
+    {
+        player2.vy = 5;
+    }
+    else
+    {
+        player2.vy = 0;
+    }
+
+    // Move Player
+    player2.move();
+
+    // Keep Player Inside Canvas
+    if(player2.y < 0)
+    {
+        player2.y = 0;
+    }
+
+    if(player2.y + player2.height > canvas.height)
+    {
+        player2.y = canvas.height - player2.height;
+    }
 
     //--------------- Ball ----------------
 
@@ -62,7 +94,7 @@ function animate()
     ball.boundingBox();
 
    
-// Check if ball hits the paddle
+// Check if ball hits the player1
 if(ball.left() < player1.x + player1.width && ball.right() > player1.x && ball.bottom() > player1.y && ball.top() < player1.y + player1.height && ball.vx < 0)
 {
     
@@ -95,10 +127,45 @@ if(ball.left() < player1.x + player1.width && ball.right() > player1.x && ball.b
     }
 }
 
+// Check if ball hits the player2
+if(ball.right() >= player2.x && ball.left() <= player2.x + player2.width && ball.bottom() > player2.y && ball.top() < player2.y + player2.height && ball.vx > 0)
+{
+    var third = player2.height / 3;
+    var hitPosition = ball.y - player2.y;
+    var speed = Math.sqrt(ball.vx * ball.vx + ball.vy * ball.vy);
+    var diagonalSpeed = speed / Math.sqrt(2);
+
+    // Move ball outside the paddle
+    ball.x = player2.x - ball.width/2;
+
+    // TOP THIRD
+    if(hitPosition < third)
+    {
+        ball.vx = -diagonalSpeed;
+        ball.vy = -diagonalSpeed;
+    }
+
+    // MIDDLE THIRD
+    else if(hitPosition < third * 2)
+    {
+        ball.vx = -speed;
+    }
+
+    // LOWER THIRD
+    else
+    {
+        ball.vx = -diagonalSpeed;
+        ball.vy = diagonalSpeed;
+    }
+}
+
     //--------------- Draw Objects ----------------
 
     // Draws Player
     player1.drawRect();
+
+    // Draws Player2
+    player2.drawRect();
 
     // Draws Ball
     ball.drawCircle();
