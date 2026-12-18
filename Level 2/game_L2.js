@@ -45,6 +45,17 @@ function animate()
 {
     // Clear Canvas
     context.clearRect(0, 0, canvas.width, canvas.height);
+    context.save();
+
+    //--------------- Net ----------------
+    context.strokeStyle = "pink";
+    context.beginPath();
+    context.moveTo(canvas.width/2, 0);
+    context.lineTo(canvas.width/2, canvas.height);
+    context.closePath();
+    context.lineWidth = 5;
+    context.stroke();
+    context.restore();
 
     //--------------- Player1 Controls ----------------
 
