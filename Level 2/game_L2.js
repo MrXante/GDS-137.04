@@ -6,6 +6,8 @@ var player2;
 var p1Wins = 0;
 var p2Wins = 0;
 var ball;
+var img = new Image();
+img.src = "Images/flair-ball.png";
 
 canvas = document.getElementById("myCanvas");
 context = canvas.getContext("2d");
@@ -202,8 +204,11 @@ if(ball.right() >= player2.x && ball.left() <= player2.x + player2.width && ball
     // Draws Player2
     player2.drawRect();
 
-    // Draws Ball
-    ball.drawCircle();
+    context.drawImage(img, ball.x - ball.width / 2, ball.y - ball.height / 2, ball.width, ball.height);
+    if(img.complete && img.naturalWidth > 0)
+    {
+        context.drawImage(img, ball.x - ball.width / 2, ball.y - ball.height / 2, 50, 50);
+    }
 }
 
 // Start the animation
