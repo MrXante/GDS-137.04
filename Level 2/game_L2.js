@@ -3,6 +3,8 @@ var context;
 var interval = 1000/60;
 var player1;
 var player2;
+var p1Wins = 0;
+var p2Wins = 0;
 var ball;
 
 canvas = document.getElementById("myCanvas");
@@ -21,6 +23,23 @@ player2.vy = 0;
 // Ball speed
 ball.vx = -4;
 ball.vy = 3;
+
+// Draw Scoreboard
+function drawScore()
+{
+    context.fillStyle = "black";
+    context.textAlign = "center";
+
+    // Player Titles
+    context.font = "20px Arial";
+    context.fillText("Player 1", 200, 30);
+    context.fillText("Player 2", 400, 30);
+
+    // Player Scores
+    context.font = "25px Arial";
+    context.fillText(p1Wins, 200, 65);
+    context.fillText(p2Wins, 400, 65);
+}
 
 function animate()
 {
@@ -128,10 +147,12 @@ if(ball.left() < player1.x + player1.width && ball.right() > player1.x && ball.b
 }
 
 // Check if ball hits the player2
-if(ball.right() >= player2.x && ball.left() <= player2.x + player2.width && ball.bottom() > player2.y && ball.top() < player2.y + player2.height && ball.vx > 0)
+if(ball.right() >= player2.x && ball.left() <= player2.x + player2.width && ball.bottom() > player2.y &&ball.top() < player2.y + player2.height &&
+   ball.vx > 0)
 {
     var third = player2.height / 3;
     var hitPosition = ball.y - player2.y;
+
     var speed = Math.sqrt(ball.vx * ball.vx + ball.vy * ball.vy);
     var diagonalSpeed = speed / Math.sqrt(2);
 
@@ -160,6 +181,9 @@ if(ball.right() >= player2.x && ball.left() <= player2.x + player2.width && ball
 }
 
     //--------------- Draw Objects ----------------
+
+    // Draws Scoreboard
+    drawScore();
 
     // Draws Player
     player1.drawRect();

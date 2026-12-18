@@ -107,41 +107,47 @@ function Ball()
 
     // Check canvas boundaries
     this.boundingBox = function()
+{
+    // Ball completely leaves left side
+    if(this.x + this.width/2 < 0)
     {
-    // Check if ball completely leaves left side
-        if(this.x + this.width/2 < 0)
-        {
-            this.x = canvas.width/2;
-            this.y = canvas.height/2;
+        // Player 2 scores
+        p2Wins++;
 
-            this.vx = 4;
-            this.vy = 0;
-        }
+        this.x = canvas.width/2;
+        this.y = canvas.height/2;
 
-        // Right wall
-        if(this.x - this.width/2 > canvas.width)
-        {
-            this.x = canvas.width/2;
-            this.y = canvas.height/2;
-
-            this.vx = -4;
-            this.vy = 0;
-        }
-
-        // Top wall
-        if(this.y - this.height/2 < 0)
-        {
-            this.y = this.height/2;
-            this.vy = Math.abs(this.vy);
-        }
-
-        // Bottom wall
-        if(this.y + this.height/2 > canvas.height)
-        {
-            this.y = canvas.height - this.height/2;
-            this.vy = -Math.abs(this.vy);
-        }
+        this.vx = 4;
+        this.vy = 0;
     }
+
+    // Ball completely leaves right side
+    if(this.x - this.width/2 > canvas.width)
+    {
+        // Player 1 scores
+        p1Wins++;
+
+        this.x = canvas.width/2;
+        this.y = canvas.height/2;
+
+        this.vx = -4;
+        this.vy = 0;
+    }
+
+    // Top wall
+    if(this.y - this.height/2 < 0)
+    {
+        this.y = this.height/2;
+        this.vy = Math.abs(this.vy);
+    }
+
+    // Bottom wall
+    if(this.y + this.height/2 > canvas.height)
+    {
+        this.y = canvas.height - this.height/2;
+        this.vy = -Math.abs(this.vy);
+    }
+}
 
     this.paddleCollision = function(player)
 {
